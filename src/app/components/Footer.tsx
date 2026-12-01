@@ -71,7 +71,7 @@ export function Footer() {
             <ul className="space-y-3">
               <li><a href="#sites" className="text-blue-200 hover:text-white transition-colors text-sm">Sitios de Buceo en Venezuela</a></li>
               <li><a href="#store" className="text-blue-200 hover:text-white transition-colors text-sm">Cursos</a></li>
-              <li><a href="#providers" className="text-blue-200 hover:text-white transition-colors text-sm">Directorio</a></li>
+              <li><a href="/directorio" className="text-blue-200 hover:text-white transition-colors text-sm">Directorio</a></li>
               <li><a href="#podcast" className="text-blue-200 hover:text-white transition-colors text-sm">Podcast</a></li>
               <li><a href="#" className="text-blue-200 hover:text-white transition-colors text-sm">Registro</a></li>
               <li><a href="#" className="text-blue-200 hover:text-white transition-colors text-sm">Contacto</a></li>
@@ -84,7 +84,6 @@ export function Footer() {
             <ul className="space-y-3">
               <li><a href="#" className="text-blue-200 hover:text-white transition-colors text-sm">Sobre Nosotros</a></li>
               <li><a href="#" className="text-blue-200 hover:text-white transition-colors text-sm">Bucear en Venezuela</a></li>
-              <li><a href="#" className="text-blue-200 hover:text-white transition-colors text-sm">Directorio</a></li>
               <li><a href="#" className="text-blue-200 hover:text-white transition-colors text-sm">Registro</a></li>
               <li><a href="#" className="text-blue-200 hover:text-white transition-colors text-sm">Blog</a></li>
               <li><a href="#" className="text-blue-200 hover:text-white transition-colors text-sm">Términos y Condiciones</a></li>

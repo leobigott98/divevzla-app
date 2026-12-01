@@ -22,4 +22,4 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ['/', '/cuenta/:path*', '/auth/recuperar'] };
+export const config = { matcher: ['/', '/cuenta/:path*', '/auth/recuperar', '/buceadores/:handle'] };

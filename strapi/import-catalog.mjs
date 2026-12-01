@@ -4,6 +4,7 @@ const base = process.env.STRAPI_URL;
 const token = process.env.STRAPI_IMPORT_TOKEN;
 if (!base || !token) throw new Error('Configura STRAPI_URL y STRAPI_IMPORT_TOKEN.');
 const { destinations, sites } = JSON.parse(await readFile(new URL('../src/data/diving-catalog.json', import.meta.url), 'utf8'));
+const providers = JSON.parse(await readFile(new URL('../src/data/dive-directory.json', import.meta.url), 'utf8'));
 
 async function request(collection, { query, data } = {}) {
   const url = new URL(`/api/${collection}`, base);
@@ -34,4 +35,7 @@ for (const destination of destinations) {
 for (const { destination, ...site } of sites) {
   await importEntry('dive-sites', { ...site, destination: { connect: [destinationIds.get(destination)] } });
 }
-console.log(`Importación completa: ${destinations.length} destinos y ${sites.length} sitios disponibles para revisión.`);
+for (const provider of providers) {
+  await importEntry('dive-providers', provider);
+}
+console.log(`Importación completa: ${destinations.length} destinos, ${sites.length} sitios y ${providers.length} aliados disponibles para revisión.`);

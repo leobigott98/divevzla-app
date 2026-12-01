@@ -1,0 +1,64 @@
+{
+  "kind": "collectionType",
+  "collectionName": "dive_providers",
+  "info": {
+    "singularName": "dive-provider",
+    "pluralName": "dive-providers",
+    "displayName": "Aliado del directorio"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "maxLength": 255
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name",
+      "required": true
+    },
+    "location": {
+      "type": "string",
+      "required": false,
+      "maxLength": 255
+    },
+    "specialty": {
+      "type": "string",
+      "required": true,
+      "maxLength": 255
+    },
+    "instagram": {
+      "type": "string",
+      "required": false,
+      "maxLength": 1000
+    },
+    "phone": {
+      "type": "string",
+      "required": false,
+      "maxLength": 24
+    },
+    "email": {
+      "type": "email"
+    },
+    "logoPath": {
+      "type": "string",
+      "required": false,
+      "maxLength": 1000
+    },
+    "destinationSlug": {
+      "type": "string",
+      "required": false,
+      "maxLength": 255
+    },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

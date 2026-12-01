@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getDivingCatalog, mapLink } from '@/lib/diving-catalog';
+import { getDivingCatalog } from '@/lib/diving-catalog';
 import { CatalogCarousel } from '../../components/CatalogCarousel';
+import { OpenStreetMap } from '../../components/OpenStreetMap';
+import { PageBanner } from '../../components/PageBanner';
 
 export default async function SitePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -26,17 +28,24 @@ export default async function SitePage({ params }: { params: Promise<{ slug: str
   ));
 
   return (
-    <main className="mx-auto max-w-4xl space-y-6 px-5 py-12">
-      <Link href="/sitios" className="font-medium text-blue-700 underline">Ver todos los sitios</Link>
-      <h1 className="text-3xl font-bold sm:text-4xl">{site.name}</h1>
-      <Link href={`/destinos/${destination.slug}`} className="text-blue-700 underline">{destination.name}</Link>
-      {figures.length > 1 ? <CatalogCarousel label={`Fotos de ${site.name}`}>{figures}</CatalogCarousel> : figures}
-      <p>{site.description || destination.region}</p>
-      <p className="tabular-nums">{Number(site.latitude).toFixed(5)}, {Number(site.longitude).toFixed(5)}</p>
-      <div className="flex flex-wrap gap-4">
-        <a className="text-blue-700 underline" href={mapLink(site)}>Abrir en OpenStreetMap</a>
-        <a className="text-blue-700 underline" href={site.coordinateSource}>Fuente de coordenadas</a>
-        <Link href={`/cuenta/bitacora/nueva?sitio=${site.slug}`} className="text-blue-700 underline">Registrar una inmersión aquí</Link>
+    <main className="min-h-screen bg-slate-50">
+      <PageBanner title={site.name} subtitle={destination.name} image={site.gallery?.[0]?.url || destination.imagePath} back={{ href: '/sitios', label: 'Todos los sitios' }}>
+        <Link href={`/cuenta/bitacora/nueva?sitio=${site.slug}`} className="inline-block rounded-md bg-yellow-400 px-4 py-2 font-semibold text-slate-950">Registrar una inmersión aquí</Link>
+      </PageBanner>
+      <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:px-9 lg:grid-cols-[1.25fr_1fr]">
+        <section className="min-w-0 space-y-5">
+          <h2 className="text-2xl font-bold">Galería</h2>
+          {figures.length > 1 ? <CatalogCarousel label={`Fotos de ${site.name}`}>{figures}</CatalogCarousel> : figures}
+          {site.description && <p className="leading-relaxed text-slate-700">{site.description}</p>}
+        </section>
+        <section className="space-y-4">
+          <h2 className="text-2xl font-bold">Ubicación del sitio</h2>
+          <OpenStreetMap place={site} radius={0.018} />
+          <div className="flex flex-wrap justify-between gap-3 text-sm">
+            <a className="text-blue-700 underline" href={site.coordinateSource}>Fuente de coordenadas</a>
+            <Link href={`/destinos/${destination.slug}`} className="text-blue-700 underline">Ver destino</Link>
+          </div>
+        </section>
       </div>
     </main>
   );

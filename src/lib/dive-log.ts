@@ -16,6 +16,9 @@ export type DiveLog = {
   duration_min: number;
   notes: string;
   deleting_at: string | null;
+  published_at: string | null;
+  photos_public: boolean;
+  public_caption: string;
 };
 
 export async function getDiveLogContext() {

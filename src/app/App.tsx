@@ -1,11 +1,12 @@
 'use client';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import type { DivingCatalog } from '@/lib/diving-catalog';
+import type { Provider } from '@/lib/dive-directory';
 import { CatalogCarousel } from './components/CatalogCarousel';
 import { SiteCard } from './components/SiteCard';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
-import { InteractiveMap } from './components/InteractiveMap';
 import { StoreSection } from './components/StoreSection';
 import { DestinationsSection } from './components/DestinationsSection';
 import { ProvidersSection } from './components/ProvidersSection';
@@ -14,15 +15,23 @@ import { PodcastSection } from './components/PodcastSection';
 import { ExpoDiveSection } from './components/ExpoDiveSection';
 import { Footer } from './components/Footer';
 
-export default function App({ signedIn, authStatus, destinations, sites }: DivingCatalog & { signedIn: boolean; authStatus?: string }) {
+const LandingDiveMap = dynamic(() => import('./components/LandingDiveMap'), {
+  ssr: false,
+  loading: () => <div role="status" className="rounded-2xl bg-blue-50 p-8 text-blue-800">Cargando mapa de buceo…</div>,
+});
+
+export default function App({ signedIn, authStatus, destinations, sites, providers }: DivingCatalog & { signedIn: boolean; authStatus?: string; providers: Provider[] }) {
+  const destinationsWithProviders = providers.flatMap(provider => provider.destinationSlug ? [provider.destinationSlug] : []);
   return (
     <div className="min-h-screen bg-background">
       <Header signedIn={signedIn} authStatus={authStatus} />
       
       <main className="pt-16">
         <HeroSection />
-        <InteractiveMap />
-        <section id="sitios-de-buceo" className="mx-auto max-w-7xl scroll-mt-20 space-y-5 px-5 py-12">
+        <div id="sites" className="mx-auto max-w-7xl scroll-mt-20 px-5 pt-12 sm:px-9">
+          <LandingDiveMap sites={sites} destinations={destinations} destinationsWithProviders={destinationsWithProviders} />
+        </div>
+        <section id="sitios-de-buceo" className="mx-auto max-w-7xl scroll-mt-20 space-y-5 px-5 py-12 sm:px-9">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-3xl font-bold">Sitios de buceo</h2>
             <Link href="/sitios" className="rounded-md bg-blue-700 px-4 py-2 font-medium text-white">Ver todos los sitios</Link>
@@ -39,7 +48,7 @@ export default function App({ signedIn, authStatus, destinations, sites }: Divin
         <ExpoDiveSection />
         <StoreSection />
         <DestinationsSection destinations={destinations} />
-        <ProvidersSection />
+        <ProvidersSection providers={providers} />
         <TestimonialsSection />
         <PodcastSection />
       </main>
@@ -48,5 +57,3 @@ export default function App({ signedIn, authStatus, destinations, sites }: Divin
     </div>
   );
 }
-
-

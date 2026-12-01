@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { PageBanner } from '../../../components/PageBanner';
 import { getDiveLogContext } from '@/lib/dive-log';
 import { getDivingCatalog } from '@/lib/diving-catalog';
 import { DiveForm } from '../DiveForm';
@@ -9,12 +9,15 @@ export default async function NewDivePage({ searchParams }: { searchParams: Prom
   const catalog = await getDivingCatalog().catch(() => null);
   const sites = catalog?.sites || [];
   return (
-    <main className="mx-auto max-w-2xl space-y-6 px-5 py-12">
-      <Link href="/cuenta/bitacora" className="text-blue-700 underline">Volver a mi bitácora</Link>
-      <h1 className="text-3xl font-bold">Registrar inmersión</h1>
-      <p>Solo tú puedes ver esta entrada. Después de guardarla podrás adjuntar fotos.</p>
-      {!catalog && <p role="status">El catálogo no está disponible. Puedes escribir el sitio.</p>}
-      <DiveForm sites={sites} initialSite={sites.find(site => site.slug === sitio)?.slug} />
+    <main className="min-h-screen bg-slate-50">
+      <PageBanner title="Registrar inmersión" subtitle="Completa los datos de tu buceo. La inmersión se guarda como privada." back={{ href: '/cuenta/bitacora', label: 'Mi bitácora' }} />
+      <div className="relative mx-auto -mt-7 max-w-3xl px-5 pb-12">
+        <section className="space-y-4 rounded-2xl border bg-white p-6 shadow-sm sm:p-8">
+          <h2 className="text-xl font-bold">Datos de la inmersión</h2>
+          {!catalog && <p role="status">El catálogo no está disponible. Puedes escribir el sitio.</p>}
+          <DiveForm sites={sites} initialSite={sites.find(site => site.slug === sitio)?.slug} />
+        </section>
+      </div>
     </main>
   );
 }

@@ -11,7 +11,7 @@ export function Header({ signedIn, authStatus }: { signedIn: boolean; authStatus
   const navigation = [
     { name: 'Sitios', href: '#sites', icon: MapPin },
     { name: 'Tienda', href: '#store', icon: Store },
-    { name: 'Proveedores', href: '#providers', icon: Users },
+    { name: 'Directorio', href: '/directorio', icon: Users },
     { name: 'Podcast', href: '#podcast', icon: Headphones },
   ];
 

@@ -20,13 +20,13 @@ type StrapiList<T> = {
   meta: { pagination: { pageCount: number } };
 };
 
-async function getPublished<T>(collection: string, params: Record<string, string> = {}) {
+export async function getPublished<T>(collection: string, params: Record<string, string> = {}, token = strapiToken) {
   const entries: T[] = [];
   for (let page = 1; ; page++) {
     const url = new URL(`/api/${collection}`, strapiUrl);
     url.search = new URLSearchParams({ status: 'published', 'pagination[page]': String(page), ...params }).toString();
     const response = await fetch(url, {
-      headers: strapiToken ? { Authorization: `Bearer ${strapiToken}` } : {},
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
       next: { revalidate: 60 },
       signal: AbortSignal.timeout(5000),
     });
@@ -66,8 +66,4 @@ export async function getDivingCatalog(): Promise<DivingCatalog> {
     }] : [],
   );
   return { destinations, sites };
-}
-
-export function mapLink({ latitude, longitude }: { latitude: number; longitude: number }) {
-  return `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=13/${latitude}/${longitude}`;
 }

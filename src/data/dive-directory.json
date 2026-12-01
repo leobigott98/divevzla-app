@@ -1,0 +1,116 @@
+[
+  {
+    "slug": "scubatec",
+    "name": "Scubatec",
+    "location": "Chichiriviche de la Costa (La Guaira)",
+    "specialty": "Cursos y experiencias de buceo",
+    "instagram": "https://www.instagram.com/scubatec_/",
+    "phone": "+584125917622",
+    "destinationSlug": "chichiriviche-de-la-costa",
+    "logoPath": "/images/directorio/scubatec.webp"
+  },
+  {
+    "slug": "la-casa-del-buceo",
+    "name": "La Casa del Buceo",
+    "location": "Caraballeda (La Guaira)",
+    "specialty": "Tienda de buceo y excursiones",
+    "instagram": "https://www.instagram.com/lacasadelbuceo_vzla/",
+    "phone": "+584122144441",
+    "logoPath": "/images/directorio/la-casa-del-buceo.webp"
+  },
+  {
+    "slug": "pilar-dive",
+    "name": "Pilar Dive",
+    "location": "Bahía de Cata - La Ciénaga (Aragua)",
+    "specialty": "Centro de buceo",
+    "instagram": "https://www.instagram.com/pilardivemcy/",
+    "phone": "+584244984433",
+    "destinationSlug": "bahia-de-cata",
+    "logoPath": "/images/directorio/pilar-dive.webp"
+  },
+  {
+    "slug": "vip-diving",
+    "name": "VIP Diving",
+    "location": "Puerto Cabello (Carabobo)",
+    "specialty": "Paquetes turísticos de buceo",
+    "instagram": "https://www.instagram.com/vipdiving_ptocabello/",
+    "phone": "+584127012185",
+    "destinationSlug": "isla-larga",
+    "logoPath": "/images/directorio/vip-diving.webp"
+  },
+  {
+    "slug": "besa-los-roques",
+    "name": "Besa Los Roques",
+    "location": "Los Roques (Dependencias Federales)",
+    "specialty": "Escuela de deportes acuáticos y de viento",
+    "instagram": "https://www.instagram.com/besalosroques/",
+    "phone": "+584122221436",
+    "destinationSlug": "los-roques",
+    "logoPath": "/images/directorio/besa-los-roques.webp"
+  },
+  {
+    "slug": "frogman",
+    "name": "Frogman",
+    "location": "Morrocoy (Falcón)",
+    "specialty": "Centro de buceo y scuba diving",
+    "instagram": "https://www.instagram.com/frogmandivecentermorrocoy/",
+    "phone": "+584143401824",
+    "email": "frogmandivecenter@gmail.com",
+    "logoPath": "/images/directorio/frogman.webp"
+  },
+  {
+    "slug": "orcas",
+    "name": "Orcas",
+    "location": "",
+    "specialty": "Tienda y cursos de buceo",
+    "instagram": "https://www.instagram.com/orcas_diveshop/",
+    "phone": "+584242365097",
+    "logoPath": "/images/directorio/orcas.webp"
+  },
+  {
+    "slug": "manta-divers",
+    "name": "Manta Divers",
+    "location": "Mochima (Anzoátegui)",
+    "specialty": "Tienda y escuela de buceo",
+    "instagram": "https://www.instagram.com/mantadiversplc/",
+    "phone": "+584147916464",
+    "logoPath": "/images/directorio/manta-divers.webp"
+  },
+  {
+    "slug": "skull-divers",
+    "name": "Skull Divers",
+    "location": "Los Frailes y Margarita",
+    "specialty": "Escuela de buceo y snorkel",
+    "instagram": "https://www.instagram.com/skull_divers/",
+    "phone": "+584147089578",
+    "destinationSlug": "isla-margarita",
+    "logoPath": "/images/directorio/skull-divers.webp"
+  },
+  {
+    "slug": "respirando-bajo-el-agua",
+    "name": "Respirando Bajo el Agua",
+    "location": "La Guaira",
+    "specialty": "Cursos de buceo y apnea",
+    "instagram": "https://www.instagram.com/respirandobajoelagua/",
+    "phone": "+584125682956",
+    "logoPath": "/images/directorio/respirando-bajo-el-agua.webp"
+  },
+  {
+    "slug": "puerto-escondido-dive-center",
+    "name": "Puerto Escondido Dive Center",
+    "location": "Cepe, Choroní (Aragua)",
+    "specialty": "Cursos PADI",
+    "instagram": "https://www.instagram.com/puertoescondidodivecenter/",
+    "phone": "+584243644608"
+  },
+  {
+    "slug": "scuba-diving-margarita",
+    "name": "Scuba Diving",
+    "location": "Isla Margarita (Nueva Esparta)",
+    "specialty": "Cursos y excursiones",
+    "instagram": "https://www.instagram.com/scubadivingmargarita/",
+    "phone": "+584123509947",
+    "destinationSlug": "isla-margarita",
+    "logoPath": "/images/directorio/scuba-diving-margarita.webp"
+  }
+]
