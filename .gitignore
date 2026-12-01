@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.next/
+next-env.d.ts
+*.tsbuildinfo
+strapi/.cache/
+strapi/.strapi/
+strapi/.tmp/
+strapi/build/
+strapi/dist/
+strapi/public/uploads/*
+!strapi/public/uploads/.gitkeep
+strapi/.strapi-updater.json

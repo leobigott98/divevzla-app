@@ -1,0 +1,38 @@
+{
+  "hilma-hooker": [
+    {
+      "url": "/images/catalog/hilma-hooker-sitio-1.jpg",
+      "alternativeText": "Pecio Hilma Hooker",
+      "caption": "Dan Hershman · CC BY 2.0 · imagen redimensionada",
+      "source": "https://commons.wikimedia.org/wiki/File:The_wreck_of_the_Hilma_Hooker_%28480913931%29.jpg"
+    },
+    {
+      "url": "/images/catalog/hilma-hooker-sitio-2.jpg",
+      "alternativeText": "Buceador junto al Hilma Hooker",
+      "caption": "Clark Anderson/Aquaimages · CC BY-SA 2.5 · imagen redimensionada",
+      "source": "https://commons.wikimedia.org/wiki/File:Diver_at_Hilma_Hooker_wreck.jpg"
+    }
+  ],
+  "tugboat": [
+    {
+      "url": "/images/catalog/tugboat-sitio-3.jpg",
+      "alternativeText": "Pecio Tugboat, Curazao",
+      "caption": "dronepicr · CC BY 2.0 · imagen redimensionada",
+      "source": "https://commons.wikimedia.org/wiki/File:Wreck_Tugboat_beach_%2835865296594%29.jpg"
+    },
+    {
+      "url": "/images/catalog/tugboat-sitio-4.jpg",
+      "alternativeText": "Otra vista del pecio Tugboat",
+      "caption": "dronepicr · CC BY 2.0 · imagen redimensionada",
+      "source": "https://commons.wikimedia.org/wiki/File:Tugboat_beach_wreck_%2834103245983%29.jpg"
+    }
+  ],
+  "monad-shoal": [
+    {
+      "url": "/images/catalog/monad-shoal-sitio-5.jpg",
+      "alternativeText": "Tiburón zorro en Monad Shoal",
+      "caption": "Jun V Lao · CC BY-SA 4.0 · imagen redimensionada",
+      "source": "https://commons.wikimedia.org/wiki/File:Thresher_Shark_at_Monad_Shoal.png"
+    }
+  ]
+}
