@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BookOpen, ChevronRight, ShieldCheck, UserRound } from 'lucide-react';
+import { BookOpen, Building2, ChevronRight, ShieldCheck, ShoppingBag, UserRound } from 'lucide-react';
 import { areas, getAccount } from '@/lib/account';
 import { signOut } from '../auth/actions';
 import { PageBanner } from '../components/PageBanner';
@@ -28,6 +28,16 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             <UserRound className="text-blue-700" />
             <h2 className="flex items-center justify-between text-xl font-bold">Mi perfil de buceador <ChevronRight size={18} /></h2>
             <p className="text-slate-600">Edita tu presentación y revisa el enlace de tu perfil público.</p>
+          </Link>
+          <Link href="/cuenta/aliados" className="group space-y-3 rounded-2xl border bg-white p-6 shadow-sm hover:border-blue-500">
+            <Building2 className="text-blue-700" />
+            <h2 className="flex items-center justify-between text-xl font-bold">Portal de aliados <ChevronRight size={18} /></h2>
+            <p className="text-slate-600">Envía la solicitud para registrar tu centro o tienda desde esta cuenta y gestiona su ficha.</p>
+          </Link>
+          <Link href="/cuenta/pedidos" className="group space-y-3 rounded-2xl border bg-white p-6 shadow-sm hover:border-blue-500">
+            <ShoppingBag className="text-blue-700" />
+            <h2 className="flex items-center justify-between text-xl font-bold">Mis solicitudes <ChevronRight size={18} /></h2>
+            <p className="text-slate-600">Consulta tus solicitudes de productos y entradas.</p>
           </Link>
         </div>
         {!!available.length && <section className="rounded-2xl border bg-white p-6">

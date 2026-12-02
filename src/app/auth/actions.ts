@@ -1,6 +1,7 @@
 'use server';
 
 import { redirect } from 'next/navigation';
+import { accountDestination } from '@/lib/auth-destination';
 import { getSupabase } from '@/lib/supabase/server';
 
 const confirmationUrl = () => new URL(
@@ -14,6 +15,8 @@ export async function submitAuth(mode: 'signin' | 'signup' | 'recover', form: Fo
   const email = String(form.get('email') ?? '').trim();
   const password = String(form.get('password') ?? '');
   const name = String(form.get('name') ?? '').trim();
+  const purpose = form.get('purpose');
+  const destination = accountDestination(purpose);
   if (!email) return { error: 'Ingresa tu correo.' };
   if (mode === 'signup' && (!name || name.length > 100 || password.length < 8)) {
     return { error: 'Indica tu nombre y una contraseña de al menos ocho caracteres.' };
@@ -34,11 +37,14 @@ export async function submitAuth(mode: 'signin' | 'signup' | 'recover', form: Fo
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
-      options: { data: { display_name: name }, emailRedirectTo: confirmationUrl() },
+      options: {
+        data: { display_name: name, ...(purpose === 'aliados' && { signup_destination: 'aliados' }) },
+        emailRedirectTo: confirmationUrl(),
+      },
     });
     if (error?.status === 429) return { error: 'Espera unos minutos antes de volver a intentarlo.' };
     if (error && error.code !== 'user_already_exists') return { error: 'No pudimos completar el registro. Revisa los datos e intenta de nuevo.' };
-    if (data.session) redirect('/cuenta');
+    if (data.session) redirect(destination);
     return { message: 'Revisa tu correo para confirmar la cuenta.' };
   }
 
@@ -46,7 +52,7 @@ export async function submitAuth(mode: 'signin' | 'signup' | 'recover', form: Fo
   if (error?.code === 'email_not_confirmed') return { error: 'Confirma tu correo antes de iniciar sesión.' };
   if (error?.status === 429) return { error: 'Espera unos minutos antes de volver a intentarlo.' };
   if (error) return { error: 'No pudimos iniciar sesión. Revisa tu correo y contraseña.' };
-  redirect('/cuenta');
+  redirect(destination);
 }
 
 export async function signOut() {

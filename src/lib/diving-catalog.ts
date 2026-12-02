@@ -15,6 +15,14 @@ const siteGalleries: Record<string, SitePhoto[]> = initialGalleries;
 const strapiUrl = process.env.STRAPI_URL;
 const strapiToken = process.env.STRAPI_CATALOG_TOKEN;
 
+export function isLocalStrapi(base: string) {
+  try {
+    return ['127.0.0.1', 'localhost', '[::1]'].includes(new URL(base).hostname);
+  } catch {
+    return false;
+  }
+}
+
 type StrapiList<T> = {
   data: T[];
   meta: { pagination: { pageCount: number } };
@@ -38,10 +46,21 @@ export async function getPublished<T>(collection: string, params: Record<string,
 }
 
 export async function getDivingCatalog(): Promise<DivingCatalog> {
-  if (!strapiUrl) return {
+  if (strapiUrl) {
+    try {
+      return await getStrapiCatalog(strapiUrl);
+    } catch (error) {
+      if (!isLocalStrapi(strapiUrl)) throw error;
+      console.warn('No pudimos cargar el catálogo de Strapi.', error instanceof Error ? error.message : error);
+    }
+  }
+  return {
     destinations: initialCatalog.destinations,
     sites: initialCatalog.sites.map(site => ({ ...site, gallery: siteGalleries[site.slug] })),
   };
+}
+
+async function getStrapiCatalog(base: string): Promise<DivingCatalog> {
   const [destinationRecords, records] = await Promise.all([
     getPublished<Destination & { image: { url: string } | null }>('dive-destinations', {
       'populate[image][fields][0]': 'url',
@@ -53,7 +72,7 @@ export async function getDivingCatalog(): Promise<DivingCatalog> {
   ]);
   const destinations = destinationRecords.map(({ image, ...destination }) => ({
     ...destination,
-    imagePath: image ? new URL(image.url, strapiUrl).toString() : destination.imagePath,
+    imagePath: image ? new URL(image.url, base).toString() : destination.imagePath,
   }));
   const published = new Set(destinations.map(({ slug }) => slug));
   const sites = records.flatMap(({ destination, ...site }) =>
@@ -61,7 +80,7 @@ export async function getDivingCatalog(): Promise<DivingCatalog> {
       ...site,
       destination: destination.slug,
       gallery: site.gallery?.length
-        ? site.gallery.map(photo => ({ ...photo, url: new URL(photo.url, strapiUrl).toString() }))
+        ? site.gallery.map(photo => ({ ...photo, url: new URL(photo.url, base).toString() }))
         : siteGalleries[site.slug],
     }] : [],
   );

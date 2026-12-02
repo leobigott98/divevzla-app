@@ -1,375 +1,189 @@
-import { useState } from 'react';
-import { Button } from './ui/button';
-import { Card, CardContent } from './ui/card';
-import { Badge } from './ui/badge';
-import { 
-  Calendar, 
-  MapPin, 
-  Clock, 
-  Users, 
-  Award,
-  Camera,
-  Waves,
-  Ship,
-  Compass,
-  ChevronRight,
-  Ticket,
-  Video,
-  MessageSquare
-} from 'lucide-react';
-import { ImageWithFallback } from './figma/ImageWithFallback';
+import Link from 'next/link';
+import { ArrowRight, Award, CalendarDays, Camera, Clock3, Compass, MapPin, MessageSquare, Ship, Ticket, Users, Waves } from 'lucide-react';
+import { primary, secondary } from './BusinessWorkspace';
 
-interface ExpoCategory {
-  id: string;
-  title: string;
-  icon: any;
-  description: string;
-  exhibitors: number;
-  color: string;
-  image: string;
-}
+const expoImage = 'https://images.unsplash.com/photo-1564542747866-0132721bca30?auto=format&fit=crop&w=1440&q=85';
 
-interface Schedule {
-  id: string;
-  time: string;
-  title: string;
-  speaker: string;
-  type: 'conference' | 'workshop' | 'demo';
-  location: string;
-}
-
-const categories: ExpoCategory[] = [
+const categories = [
   {
-    id: '1',
-    title: 'Equipamiento & Tecnología',
-    icon: Compass,
-    description: 'Las últimas innovaciones en equipos de buceo, computadoras de inmersión y tecnología submarina',
-    exhibitors: 25,
-    color: 'bg-blue-500',
-    image: 'https://images.unsplash.com/photo-1647222887233-f933843cf5af?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzY3ViYSUyMGRpdmluZyUyMGVxdWlwbWVudCUyMGdlYXJ8ZW58MXx8fHwxNzY1Mjc0MDYxfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral'
+    title: 'Equipamiento y Tecnología', icon: Compass, color: 'bg-blue-800/75', exhibitors: 25,
+    description: 'Las últimas innovaciones en equipos de buceo, computadoras de inmersión y tecnología submarina.',
+    image: 'https://images.unsplash.com/photo-1647222887233-f933843cf5af?auto=format&fit=crop&w=600&q=80',
   },
   {
-    id: '2',
-    title: 'Destinos & Viajes',
-    icon: Ship,
-    description: 'Explora los mejores destinos de buceo en Venezuela y el mundo con operadores certificados',
-    exhibitors: 18,
-    color: 'bg-yellow-500',
-    image: 'https://images.unsplash.com/photo-1564542747866-0132721bca30?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkaXZpbmclMjBleHBvJTIwY29uZmVyZW5jZSUyMGhhbGx8ZW58MXx8fHwxNzY1MzQ4NTQ1fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral'
+    title: 'Destinos y Viajes', icon: Ship, color: 'bg-sky-900/75', exhibitors: 18,
+    description: 'Explora los mejores destinos de buceo en Venezuela y el mundo con operadores certificados.',
+    image: expoImage,
   },
   {
-    id: '3',
-    title: 'Fotografía Submarina',
-    icon: Camera,
-    description: 'Cámaras, iluminación y accesorios para capturar la belleza del mundo submarino',
-    exhibitors: 12,
-    color: 'bg-purple-500',
-    image: 'https://images.unsplash.com/photo-1485198849277-5e83d0736e85?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx1bmRlcndhdGVyJTIwcGhvdG9ncmFwaHklMjBjYW1lcmF8ZW58MXx8fHwxNzY1MzQ4NTQ1fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral'
+    title: 'Fotografía Submarina', icon: Camera, color: 'bg-indigo-900/75', exhibitors: 12,
+    description: 'Cámaras, iluminación y accesorios para capturar la belleza del mundo submarino.',
+    image: 'https://images.unsplash.com/photo-1485198849277-5e83d0736e85?auto=format&fit=crop&w=600&q=80',
   },
   {
-    id: '4',
-    title: 'Conservación Marina',
-    icon: Waves,
-    description: 'Proyectos de conservación, buceo científico y sostenibilidad de los océanos',
-    exhibitors: 15,
-    color: 'bg-green-500',
-    image: 'https://images.unsplash.com/photo-1758654859927-74a68e4e0bdb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkaXZpbmclMjB0ZWNobm9sb2d5JTIwaW5ub3ZhdGlvbnxlbnwxfHx8fDE3NjUzNDg1NDZ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral'
-  }
+    title: 'Conservación Marina', icon: Waves, color: 'bg-teal-900/75', exhibitors: 15,
+    description: 'Proyectos de conservación, buceo científico y sostenibilidad de los ecosistemas marinos.',
+    image: 'https://images.unsplash.com/photo-1758654859927-74a68e4e0bdb?auto=format&fit=crop&w=600&q=80',
+  },
 ];
 
-const schedule: Schedule[] = [
+const schedule = [
   {
-    id: '1',
-    time: '09:00 - 10:30',
-    title: 'Inauguración: El Futuro del Buceo en Venezuela',
-    speaker: 'Dr. Carlos Mendoza - PADI Regional Manager',
-    type: 'conference',
-    location: 'Sala Principal'
+    time: '09:00 – 10:30', title: 'Inauguración: El Futuro del Buceo en Venezuela',
+    speaker: 'Dr. Carlos Mendoza · PADI Regional Manager', type: 'Conferencia', location: 'Sala Principal',
   },
   {
-    id: '2',
-    time: '11:00 - 12:30',
-    title: 'Workshop: Fotografía Submarina para Principiantes',
-    speaker: 'Ana Marino - Fotógrafa Profesional',
-    type: 'workshop',
-    location: 'Sala B'
+    time: '11:00 – 12:30', title: 'Workshop: Fotografía Submarina para Principiantes',
+    speaker: 'Ana Marino · Fotógrafa Profesional', type: 'Taller', location: 'Sala B',
   },
   {
-    id: '3',
-    time: '13:00 - 14:00',
-    title: 'Demo: Nuevas Tecnologías en Computadoras de Buceo',
-    speaker: 'TechDive Venezuela',
-    type: 'demo',
-    location: 'Stand 12'
+    time: '13:00 – 14:00', title: 'Demo: Nuevas Tecnologías en Computadoras de Buceo',
+    speaker: 'TechDive Venezuela', type: 'Demostración', location: 'Stand 12',
   },
   {
-    id: '4',
-    time: '14:30 - 16:00',
-    title: 'Panel: Conservación de Arrecifes Coralinos',
-    speaker: 'Fundación Ambiente Marino',
-    type: 'conference',
-    location: 'Sala Principal'
+    time: '14:30 – 16:00', title: 'Panel: Conservación de Arrecifes Coralinos',
+    speaker: 'Fundación Ambiente Marino', type: 'Conferencia', location: 'Sala Principal',
   },
   {
-    id: '5',
-    time: '16:30 - 18:00',
-    title: 'Networking: Conecta con Profesionales del Buceo',
-    speaker: 'Comunidad Dive Venezuela',
-    type: 'conference',
-    location: 'Área Social'
-  }
+    time: '16:30 – 18:00', title: 'Networking: Conecta con Profesionales del Buceo',
+    speaker: 'Comunidad Dive Venezuela', type: 'Conferencia', location: 'Área Social',
+  },
 ];
+
+const highlights = [
+  { value: '70+', label: 'Marcas internacionales', icon: Award },
+  { value: '5.000+', label: 'Visitantes esperados', icon: Users },
+  { value: '30+', label: 'Conferencias y talleres', icon: MessageSquare },
+];
+
+const passes = [
+  { name: 'Entrada General', price: '25', description: 'Acceso a todas las áreas.' },
+  { name: 'Pase VIP', price: '75', description: 'Incluía talleres exclusivos.' },
+  { name: 'Pase 3 Días', price: '60', description: 'Acceso durante los tres días, con un ahorro del 20% en el programa original.' },
+];
+
+const yellowLink = 'inline-flex items-center justify-center gap-2 rounded-lg bg-yellow-400 px-4 py-2.5 font-semibold text-slate-950 hover:bg-yellow-300';
+const lightLink = 'inline-flex items-center justify-center rounded-lg border border-white/60 px-4 py-2.5 font-semibold text-white hover:bg-white/15';
+
+function ExpoArtwork() {
+  return <>
+    <div className="absolute inset-0 -z-20 bg-[url('/images/catalog/buceo.jpg')] bg-cover bg-center" />
+    <img src={expoImage} alt="" className="absolute inset-0 -z-20 size-full object-cover opacity-80" />
+    <div className="absolute inset-0 -z-10 bg-gradient-to-r from-slate-950 via-blue-950/85 to-blue-950/55" />
+  </>;
+}
+
+export function ExpoFeature({ onEventsPage = false }: { onEventsPage?: boolean }) {
+  return <section id="expo-dive" className="relative isolate scroll-mt-20 overflow-hidden rounded-3xl bg-slate-950 px-6 py-12 text-white shadow-sm sm:px-10 sm:py-14"
+    aria-labelledby="expo-feature-title">
+    <ExpoArtwork />
+    <div className="max-w-xl space-y-4">
+      <h2 id="expo-feature-title" className="text-4xl font-bold tracking-tight sm:text-5xl">Expo Dive Vzla</h2>
+      <p className="text-base text-blue-50 sm:text-lg">Equipamiento, destinos, fotografía submarina y conservación marina en la feria de buceo de Dive Vzla.</p>
+      <div className="flex flex-wrap gap-3 pt-2">
+        <Link href="/expo-dive-vzla" className={yellowLink}>Explorar la Expo <ArrowRight size={18} aria-hidden /></Link>
+        {!onEventsPage && <Link href="/eventos" className={lightLink}>Ver eventos y entradas</Link>}
+      </div>
+    </div>
+  </section>;
+}
 
 export function ExpoDiveSection() {
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-
-  const getTypeColor = (type: string) => {
-    switch (type) {
-      case 'conference': return 'bg-blue-100 text-blue-800';
-      case 'workshop': return 'bg-yellow-100 text-yellow-800';
-      case 'demo': return 'bg-purple-100 text-purple-800';
-      default: return 'bg-gray-100 text-gray-800';
-    }
-  };
-
-  const getTypeLabel = (type: string) => {
-    switch (type) {
-      case 'conference': return 'Conferencia';
-      case 'workshop': return 'Taller';
-      case 'demo': return 'Demostración';
-      default: return type;
-    }
-  };
-
-  return (
-    <section id="expo-dive" className="py-16 bg-gradient-to-b from-blue-50 via-white to-yellow-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Hero Banner */}
-        <div className="relative rounded-3xl overflow-hidden mb-16 shadow-2xl">
-          <ImageWithFallback
-            src="https://images.unsplash.com/photo-1564542747866-0132721bca30?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkaXZpbmclMjBleHBvJTIwY29uZmVyZW5jZSUyMGhhbGx8ZW58MXx8fHwxNzY1MzQ4NTQ1fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
-            alt="Expo Dive Venezuela"
-            className="w-full h-64 md:h-96 object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-blue-900/90 to-blue-700/80"></div>
-          
-          <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
-            <Badge className="mb-4 bg-yellow-500 text-black border-none">
-              EVENTO ANUAL 2025
-            </Badge>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-4">
-              EXPO DIVE VENEZUELA
-            </h2>
-            <p className="text-xl sm:text-2xl text-yellow-300 mb-6 max-w-3xl">
-              La Feria de Buceo Más Grande del Caribe
-            </p>
-            
-            {/* Event Info */}
-            <div className="flex flex-col sm:flex-row items-center gap-6 text-white mb-8">
-              <div className="flex items-center">
-                <Calendar className="w-5 h-5 mr-2 text-yellow-400" />
-                <span>15-17 Marzo 2025</span>
-              </div>
-              <div className="flex items-center">
-                <MapPin className="w-5 h-5 mr-2 text-yellow-400" />
-                <span>Centro de Convenciones, Caracas</span>
-              </div>
-              <div className="flex items-center">
-                <Users className="w-5 h-5 mr-2 text-yellow-400" />
-                <span>70+ Expositores</span>
-              </div>
-            </div>
-            
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" className="bg-yellow-500 hover:bg-yellow-600 text-black">
-                <Ticket className="w-5 h-5 mr-2" />
-                Comprar Entrada
-              </Button>
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-blue-900">
-                <Video className="w-5 h-5 mr-2" />
-                Ver Edición Anterior
-              </Button>
-            </div>
-          </div>
+  return <main className="min-h-screen bg-gradient-to-b from-blue-50 via-white to-yellow-50">
+    <header className="relative isolate overflow-hidden bg-slate-950 text-white">
+      <ExpoArtwork />
+      <div className="mx-auto max-w-7xl space-y-6 px-5 py-9 sm:px-9 sm:pb-16">
+        <nav className="flex flex-wrap gap-4 text-sm text-blue-100" aria-label="Expo Dive Vzla">
+          <Link href="/" className="hover:underline">Portada</Link>
+          <Link href="/eventos" className="hover:underline">Eventos y entradas</Link>
+        </nav>
+        <p className="font-semibold text-yellow-300">Programa original · marzo de 2025</p>
+        <div className="space-y-3">
+          <h1 className="text-5xl font-bold tracking-tight sm:text-7xl">Expo Dive Vzla</h1>
+          <p className="text-lg text-blue-50 sm:text-2xl">La feria de buceo más grande del Caribe</p>
         </div>
-
-        {/* Main Content Header */}
-        <div className="text-center mb-12">
-          <h3 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
-            Explora Nuestras Áreas de Exposición
-          </h3>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Cuatro zonas temáticas con lo último en tecnología, destinos, fotografía y conservación marina
-          </p>
-        </div>
-
-        {/* Categories Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-          {categories.map((category) => {
-            const Icon = category.icon;
-            return (
-              <Card 
-                key={category.id} 
-                className={`overflow-hidden cursor-pointer transition-all hover:shadow-xl ${
-                  selectedCategory === category.id ? 'ring-4 ring-blue-500' : ''
-                }`}
-                onClick={() => setSelectedCategory(category.id === selectedCategory ? null : category.id)}
-              >
-                <div className="relative h-48">
-                  <ImageWithFallback
-                    src={category.image}
-                    alt={category.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className={`absolute inset-0 ${category.color} opacity-80`}></div>
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <Icon className="w-16 h-16 text-white" />
-                  </div>
-                  <Badge className="absolute top-4 right-4 bg-white text-gray-900">
-                    {category.exhibitors} expositores
-                  </Badge>
-                </div>
-                
-                <CardContent className="p-6">
-                  <h3 className="font-bold text-xl mb-2 text-gray-900">{category.title}</h3>
-                  <p className="text-gray-600 text-sm mb-4">{category.description}</p>
-                  <Button variant="ghost" className="w-full justify-between group">
-                    Explorar
-                    <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </Button>
-                </CardContent>
-              </Card>
-            );
-          })}
-        </div>
-
-        {/* Event Highlights */}
-        <div className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-3xl p-8 md:p-12 mb-16 text-white">
-          <div className="grid md:grid-cols-3 gap-8 text-center">
-            <div>
-              <Award className="w-12 h-12 mx-auto mb-4 text-yellow-400" />
-              <div className="text-4xl font-bold mb-2">70+</div>
-              <p className="text-blue-100">Marcas Internacionales</p>
-            </div>
-            <div>
-              <Users className="w-12 h-12 mx-auto mb-4 text-yellow-400" />
-              <div className="text-4xl font-bold mb-2">5,000+</div>
-              <p className="text-blue-100">Visitantes Esperados</p>
-            </div>
-            <div>
-              <MessageSquare className="w-12 h-12 mx-auto mb-4 text-yellow-400" />
-              <div className="text-4xl font-bold mb-2">30+</div>
-              <p className="text-blue-100">Conferencias & Talleres</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Schedule Section */}
-        <div className="mb-16">
-          <div className="text-center mb-8">
-            <h3 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
-              Agenda del Evento
-            </h3>
-            <p className="text-lg text-gray-600">
-              Día 1 - Sábado 15 de Marzo
-            </p>
-          </div>
-
-          <div className="max-w-4xl mx-auto space-y-4">
-            {schedule.map((item) => (
-              <Card key={item.id} className="overflow-hidden hover:shadow-lg transition-shadow">
-                <CardContent className="p-6">
-                  <div className="flex flex-col md:flex-row md:items-center gap-4">
-                    <div className="flex items-center md:w-48 shrink-0">
-                      <Clock className="w-5 h-5 text-blue-600 mr-2" />
-                      <span className="font-semibold text-gray-900">{item.time}</span>
-                    </div>
-                    
-                    <div className="flex-1">
-                      <div className="flex items-start justify-between mb-2">
-                        <h4 className="font-bold text-lg text-gray-900">{item.title}</h4>
-                        <Badge className={getTypeColor(item.type)}>
-                          {getTypeLabel(item.type)}
-                        </Badge>
-                      </div>
-                      <p className="text-gray-600 mb-2">{item.speaker}</p>
-                      <div className="flex items-center text-sm text-gray-500">
-                        <MapPin className="w-4 h-4 mr-1" />
-                        {item.location}
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-
-          <div className="text-center mt-8">
-            <Button variant="outline" size="lg">
-              Ver Agenda Completa
-              <ChevronRight className="w-4 h-4 ml-2" />
-            </Button>
-          </div>
-        </div>
-
-        {/* Registration CTA */}
-        <div className="bg-gradient-to-r from-yellow-400 to-yellow-500 rounded-3xl p-8 md:p-12 text-center shadow-xl">
-          <h3 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
-            ¡Asegura Tu Entrada Hoy!
-          </h3>
-          <p className="text-lg text-gray-800 mb-8 max-w-2xl mx-auto">
-            Descuentos especiales por compra anticipada. Accede a todas las conferencias, talleres y demostraciones.
-          </p>
-          
-          <div className="grid md:grid-cols-3 gap-6 mb-8 max-w-4xl mx-auto">
-            <Card className="border-2 border-gray-900">
-              <CardContent className="p-6">
-                <h4 className="font-bold text-xl mb-2">Entrada General</h4>
-                <div className="text-3xl font-bold text-blue-600 mb-2">$25</div>
-                <p className="text-sm text-gray-600 mb-4">Acceso a todas las áreas</p>
-                <Button className="w-full bg-blue-600 hover:bg-blue-700">
-                  Comprar
-                </Button>
-              </CardContent>
-            </Card>
-            
-            <Card className="border-4 border-blue-600 relative transform md:scale-105 shadow-xl">
-              <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 bg-blue-600 text-white">
-                MÁS POPULAR
-              </Badge>
-              <CardContent className="p-6">
-                <h4 className="font-bold text-xl mb-2">Pase VIP</h4>
-                <div className="text-3xl font-bold text-blue-600 mb-2">$75</div>
-                <p className="text-sm text-gray-600 mb-4">+ Talleres exclusivos</p>
-                <Button className="w-full bg-blue-600 hover:bg-blue-700">
-                  Comprar
-                </Button>
-              </CardContent>
-            </Card>
-            
-            <Card className="border-2 border-gray-900">
-              <CardContent className="p-6">
-                <h4 className="font-bold text-xl mb-2">Pase 3 Días</h4>
-                <div className="text-3xl font-bold text-blue-600 mb-2">$60</div>
-                <p className="text-sm text-gray-600 mb-4">Ahorra 20%</p>
-                <Button className="w-full bg-blue-600 hover:bg-blue-700">
-                  Comprar
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button size="lg" className="bg-gray-900 hover:bg-gray-800 text-white">
-              <Ticket className="w-5 h-5 mr-2" />
-              Comprar Entradas
-            </Button>
-            <Button size="lg" variant="outline" className="border-gray-900 text-gray-900 hover:bg-gray-900 hover:text-white">
-              Información para Expositores
-            </Button>
-          </div>
+        <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-blue-100 sm:text-base">
+          <li className="flex items-center gap-2"><CalendarDays size={19} aria-hidden />15–17 de marzo de 2025</li>
+          <li className="flex items-center gap-2"><MapPin size={19} aria-hidden />Centro de Convenciones, Caracas</li>
+          <li className="flex items-center gap-2"><Users size={19} aria-hidden />70+ expositores anunciados</li>
+        </ul>
+        <div className="flex flex-wrap gap-3">
+          <a href="#agenda-expo" className={yellowLink}>Ver agenda original</a>
+          <a href="#entradas-expo" className={lightLink}>Ver tipos de pase</a>
         </div>
       </div>
-    </section>
-  );
+    </header>
+
+    <div className="mx-auto max-w-7xl space-y-12 px-5 py-12 sm:px-9 sm:py-16">
+      <section id="areas-expo" className="scroll-mt-6 space-y-5" aria-labelledby="expo-areas-title">
+        <div className="space-y-2">
+          <h2 id="expo-areas-title" className="text-3xl font-bold">Áreas de exposición</h2>
+          <p className="text-slate-700">Cuatro zonas temáticas con lo último en tecnología, destinos, fotografía y conservación marina.</p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {categories.map(({ title, icon: Icon, image, color, exhibitors, description }) => <article key={title}
+            className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div className="relative grid h-36 place-items-center overflow-hidden bg-blue-900 text-white">
+              <img src={image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
+              <div className={`absolute inset-0 ${color}`} />
+              <Icon size={48} className="relative" aria-hidden />
+            </div>
+            <div className="space-y-2 p-5">
+              <h3 className="text-xl font-bold">{title}</h3>
+              <p className="text-sm text-slate-700">{description}</p>
+              <p className="text-sm font-semibold text-blue-800">{exhibitors} expositores anunciados</p>
+            </div>
+          </article>)}
+        </div>
+      </section>
+
+      <section aria-labelledby="expo-highlights" className="rounded-3xl bg-gradient-to-br from-blue-800 to-blue-950 p-6 text-white sm:p-8">
+        <h2 id="expo-highlights" className="mb-6 text-2xl font-bold">Cifras del programa original</h2>
+        <div className="grid gap-5 sm:grid-cols-3">
+          {highlights.map(({ value, label, icon: Icon }) => <div key={label} className="flex items-center gap-3">
+            <Icon size={32} className="shrink-0 text-yellow-300" aria-hidden />
+            <p><strong className="block text-3xl">{value}</strong><span className="text-blue-100">{label}</span></p>
+          </div>)}
+        </div>
+      </section>
+
+      <section id="agenda-expo" className="scroll-mt-6 space-y-5" aria-labelledby="expo-agenda-title">
+        <div className="space-y-2">
+          <h2 id="expo-agenda-title" className="text-3xl font-bold">Agenda del evento</h2>
+          <p className="text-slate-700">Día 1 · sábado 15 de marzo de 2025</p>
+        </div>
+        <ol className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white px-5 shadow-sm">
+          {schedule.map(item => <li key={item.time} className="grid gap-2 py-4 sm:grid-cols-[10rem_1fr] sm:gap-4">
+            <p className="flex items-center gap-2 text-sm font-semibold text-blue-800"><Clock3 size={17} aria-hidden />{item.time}</p>
+            <div className="space-y-1">
+              <h3 className="font-bold">{item.title}</h3>
+              <p className="text-sm text-slate-700">{item.speaker}</p>
+              <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-slate-700">
+                <span className="inline-flex items-center gap-1"><MapPin size={15} aria-hidden />{item.location}</span>
+                <span className="text-blue-800">{item.type}</span>
+              </p>
+            </div>
+          </li>)}
+        </ol>
+      </section>
+
+      <section id="entradas-expo" className="scroll-mt-6 space-y-5 rounded-3xl bg-yellow-100 p-6 sm:p-8" aria-labelledby="expo-passes-title">
+        <div className="space-y-2">
+          <h2 id="expo-passes-title" className="text-3xl font-bold">Entradas de la Expo</h2>
+          <p className="text-slate-800">Pases y precios de referencia del programa de 2025. El programa incluía conferencias, talleres y demostraciones.</p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-3">
+          {passes.map(pass => <article key={pass.name} className="space-y-2 rounded-2xl border border-yellow-300 bg-white p-5">
+            <h3 className="text-lg font-bold">{pass.name}</h3>
+            <p className="text-2xl font-bold text-blue-800">USD {pass.price}</p>
+            <p className="text-sm text-slate-700">{pass.description}</p>
+          </article>)}
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/eventos" className={primary}><Ticket size={18} className="mr-2" aria-hidden />Ver entradas disponibles</Link>
+          <a href="#areas-expo" className={secondary}>Ver áreas de exposición</a>
+        </div>
+      </section>
+    </div>
+  </main>;
 }

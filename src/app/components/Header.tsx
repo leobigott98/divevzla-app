@@ -1,16 +1,21 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Button } from './ui/button';
-import { Menu, X, MapPin, Store, Users, Headphones } from 'lucide-react';
+import { Menu, X, GraduationCap, MapPin, Store, Ticket, Users, Headphones } from 'lucide-react';
 import { AuthDialog } from './AuthDialog';
+import { CartLink } from './StoreButtons';
 
-export function Header({ signedIn, authStatus }: { signedIn: boolean; authStatus?: string }) {
+export function Header({ signedIn, authStatus, authPurpose }: { signedIn: boolean; authStatus?: string; authPurpose?: string }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [authDialog, setAuthDialog] = useState<'signin' | 'signup' | null>(!signedIn && authStatus === 'signin' ? 'signin' : null);
+  const [authDialog, setAuthDialog] = useState<'signin' | 'signup' | null>(
+    !signedIn && (authStatus === 'signin' || authStatus === 'signup') ? authStatus : null,
+  );
 
   const navigation = [
     { name: 'Sitios', href: '#sites', icon: MapPin },
-    { name: 'Tienda', href: '#store', icon: Store },
+    { name: 'Tienda', href: '/tienda', icon: Store },
+    { name: 'Cursos', href: '/cursos', icon: GraduationCap },
+    { name: 'Eventos', href: '/eventos', icon: Ticket },
     { name: 'Directorio', href: '/directorio', icon: Users },
     { name: 'Podcast', href: '#podcast', icon: Headphones },
   ];
@@ -32,7 +37,7 @@ export function Header({ signedIn, authStatus }: { signedIn: boolean; authStatus
             </div>
 
             {/* Desktop Navigation */}
-            <nav className="hidden md:flex items-center space-x-8">
+            <nav className="hidden lg:flex items-center gap-5">
               {navigation.map((item) => (
                 <a
                   key={item.name}
@@ -46,7 +51,7 @@ export function Header({ signedIn, authStatus }: { signedIn: boolean; authStatus
             </nav>
 
             {/* Auth Buttons */}
-            <div className="hidden md:flex items-center space-x-3">{signedIn ? <Link href="/cuenta">Mi cuenta</Link> : <>
+            <div className="hidden lg:flex items-center space-x-3"><CartLink compact />{signedIn ? <Link href="/cuenta">Mi cuenta</Link> : <>
               <Button 
                 variant="ghost" 
                 onClick={() => setAuthDialog('signin')}
@@ -62,10 +67,13 @@ export function Header({ signedIn, authStatus }: { signedIn: boolean; authStatus
             </>}</div>
 
             {/* Mobile menu button */}
-            <div className="md:hidden">
+            <div className="flex items-center gap-1 lg:hidden">
+              <CartLink compact />
               <Button
                 variant="ghost"
                 size="sm"
+                aria-label={isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+                aria-expanded={isMenuOpen}
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
               >
                 {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -75,7 +83,7 @@ export function Header({ signedIn, authStatus }: { signedIn: boolean; authStatus
 
           {/* Mobile Navigation */}
           {isMenuOpen && (
-            <div className="md:hidden border-t border-gray-200 py-4">
+            <div className="lg:hidden border-t border-gray-200 py-4">
               <div className="flex flex-col space-y-4">
                 {navigation.map((item) => (
                   <a
@@ -115,7 +123,7 @@ export function Header({ signedIn, authStatus }: { signedIn: boolean; authStatus
       </header>
 
       {authStatus === 'invalid' && <p role="alert" className="fixed top-16 z-40 w-full bg-amber-100 p-3 text-center">El enlace caducó o ya se usó. Abre el formulario de acceso para solicitar uno nuevo.</p>}
-      {authDialog && <AuthDialog type={authDialog} onClose={() => setAuthDialog(null)} />}
+      {authDialog && <AuthDialog type={authDialog} purpose={authPurpose} onClose={() => setAuthDialog(null)} />}
     </>
   );
 }

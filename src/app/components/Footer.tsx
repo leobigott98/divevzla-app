@@ -70,7 +70,10 @@ export function Footer() {
             <h4 className="font-bold text-lg mb-6">Enlaces</h4>
             <ul className="space-y-3">
               <li><a href="#sites" className="text-blue-200 hover:text-white transition-colors text-sm">Sitios de Buceo en Venezuela</a></li>
-              <li><a href="#store" className="text-blue-200 hover:text-white transition-colors text-sm">Cursos</a></li>
+              <li><a href="/tienda" className="text-blue-200 hover:text-white transition-colors text-sm">Tienda</a></li>
+              <li><a href="/cursos" className="text-blue-200 hover:text-white transition-colors text-sm">Cursos de buceo</a></li>
+              <li><a href="/expo-dive-vzla" className="text-blue-200 hover:text-white transition-colors text-sm">Expo Dive Vzla</a></li>
+              <li><a href="/eventos" className="text-blue-200 hover:text-white transition-colors text-sm">Eventos y entradas</a></li>
               <li><a href="/directorio" className="text-blue-200 hover:text-white transition-colors text-sm">Directorio</a></li>
               <li><a href="#podcast" className="text-blue-200 hover:text-white transition-colors text-sm">Podcast</a></li>
               <li><a href="#" className="text-blue-200 hover:text-white transition-colors text-sm">Registro</a></li>

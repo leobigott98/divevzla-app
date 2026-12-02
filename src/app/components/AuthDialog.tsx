@@ -12,7 +12,7 @@ const titles: Record<Mode, string> = {
   recover: 'Recuperar acceso',
 };
 
-export function AuthDialog({ type, onClose }: { type: 'signin' | 'signup'; onClose: () => void }) {
+export function AuthDialog({ type, purpose, onClose }: { type: 'signin' | 'signup'; purpose?: string; onClose: () => void }) {
   const [mode, setMode] = useState<Mode>(type);
   return (
     <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
@@ -20,16 +20,17 @@ export function AuthDialog({ type, onClose }: { type: 'signin' | 'signup'; onClo
         <DialogHeader>
           <DialogTitle>{titles[mode]}</DialogTitle>
           <DialogDescription>
-            {mode === 'recover' ? 'Te enviaremos un enlace por correo.' : 'Usa tu correo para acceder a Dive Vzla.'}
+            {mode === 'recover' ? 'Te enviaremos un enlace por correo.' : purpose === 'aliados' ?
+              'Usa tu cuenta de Dive Vzla para registrar tu centro de buceo o tienda.' : 'Usa tu correo para acceder a Dive Vzla.'}
           </DialogDescription>
         </DialogHeader>
-        <AuthForm key={mode} mode={mode} onChangeMode={setMode} />
+        <AuthForm key={mode} mode={mode} purpose={purpose} onChangeMode={setMode} />
       </DialogContent>
     </Dialog>
   );
 }
 
-function AuthForm({ mode, onChangeMode }: { mode: Mode; onChangeMode: (mode: Mode) => void }) {
+function AuthForm({ mode, purpose, onChangeMode }: { mode: Mode; purpose?: string; onChangeMode: (mode: Mode) => void }) {
   const [state, action, pending] = useActionState(
     (_previous: { error?: string; message?: string }, form: FormData) => submitAuth(mode, form),
     {},
@@ -37,6 +38,7 @@ function AuthForm({ mode, onChangeMode }: { mode: Mode; onChangeMode: (mode: Mod
 
   return (
     <form action={action} className="space-y-4">
+      {purpose === 'aliados' && <input type="hidden" name="purpose" value={purpose} />}
       {mode === 'signup' && (
         <label className="block space-y-2">
           <span>Nombre</span>
